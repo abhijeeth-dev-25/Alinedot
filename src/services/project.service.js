@@ -1,4 +1,6 @@
+import mongoose from "mongoose";
 import { Project } from "../models/project.model.js";
+import { ApiError } from "../utils/ApiError.js";
 
 export function listRecentProjects() {
     return Project.find({})
@@ -13,6 +15,15 @@ export async function createProjectService(idea) {
     return await Project.create({ idea });
 }
 
-export async function getProjectByIdService(id){
-    return await Project.findById(id);
+export async function getProjectByIdService(id) {
+    if (!mongoose.isObjectIdOrHexString(id)) {
+        throw new ApiError(400, "Invalid project ID");
+    }
+
+    const project = await Project.findById(id);
+    if (!project) {
+        throw new ApiError(404, "Project not found");
+    }
+
+    return project;
 }
