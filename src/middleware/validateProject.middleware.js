@@ -1,5 +1,5 @@
-import { createProjectSchema } from "../schemas/project.schema";
-import { ApiError } from "../utils/ApiError";
+import { createProjectSchema } from "../schemas/project.schema.js";
+import { ApiError } from "../utils/ApiError.js";
 
 export function validateCreateProject(req, res, next) {
 

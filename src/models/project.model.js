@@ -1,8 +1,8 @@
 import { Schema, model } from "mongoose";
 
 const projectSchema = new Schema({
-    user: {
-        type: string,
+    idea: {
+        type: String,
         required: true,
         trim: true,
         minLength: 10,

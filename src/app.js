@@ -1,7 +1,10 @@
 import express from "express";
+import morgan from "morgan";
 import projectRouter from "./routes/project.routes.js"
 
 const app = express();
+
+app.use(morgan(process.env.NODE_ENV === "production" ? "combined" : "dev"));
 
 app.use(express.json());
 
