@@ -40,3 +40,17 @@ export async function generateRequirements(projectId) {
         result
     });
 }
+
+export async function listRequirementsRuns(id) {
+    
+    const project = await getProjectByIdService(id);
+
+    return RequirementRun.find({ projectId: project._id })
+                         .sort({
+                            createdAt: -1,
+                            _id: -1,
+                        })
+                        .select("_id projectId model result createdAt")
+                        .lean()
+                        .exec();
+}

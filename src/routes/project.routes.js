@@ -1,7 +1,7 @@
 import { Router } from "express";
 import { validateCreateProject } from "../middleware/validateProject.middleware.js"
 import { createProject, getProject, getAllProjects } from "../controllers/project.controller.js";
-import { createRequirements } from "../controllers/requirements.controller.js"
+import { createRequirements, getRequirementsHistory } from "../controllers/requirements.controller.js"
 
 const router = Router();
 
@@ -14,5 +14,7 @@ router.get('/:id', getProject);
 router.get('/', getAllProjects);
 
 router.post('/:id/requirements', createRequirements);
+
+router.get('/:id/requirements', getRequirementsHistory)
 
 export default router;

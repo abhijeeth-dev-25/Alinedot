@@ -13,4 +13,10 @@ const requirementRunSchema = new Schema({
     timestamps: true
 })
 
+requirementRunSchema.index({
+    projectId: 1,
+    createdAt: -1,
+    _id: -1
+});
+
 export const RequirementRun = model("RequirementRun", requirementRunSchema);
