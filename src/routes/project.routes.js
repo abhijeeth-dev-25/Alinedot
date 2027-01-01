@@ -13,6 +13,6 @@ router.get('/:id', getProject);
 
 router.get('/', getAllProjects);
 
-router.get('/:id/requirements', createRequirements);
+router.post('/:id/requirements', createRequirements);
 
 export default router;

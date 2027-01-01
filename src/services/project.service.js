@@ -16,7 +16,7 @@ export async function createProjectService(idea) {
 }
 
 export async function getProjectByIdService(id) {
-    if (!mongoose.isObjectIdOrHexString(id)) {
+    if (!mongoose.isValidObjectId(id)) {
         throw new ApiError(400, "Invalid project ID");
     }
 
