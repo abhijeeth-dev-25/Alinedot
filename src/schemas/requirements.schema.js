@@ -1,8 +1,10 @@
 import { z } from "zod";
 
-export const requirementSchema = z.object({
-    summary: z.string(),
-    features: z.array(z.string()),
-    acceptanceTests: z.array(z.string()),
-    openQuestions: z.array(z.string())
-})
+const nonBlankText = z.string().refine(value => value.trim().length > 0);
+
+export const requirementSchema = z.strictObject({
+    summary: nonBlankText,
+    features: z.array(nonBlankText),
+    acceptanceTests: z.array(nonBlankText),
+    openQuestions: z.array(nonBlankText)
+});
