@@ -54,3 +54,16 @@ export async function listRequirementsRuns(id) {
                         .lean()
                         .exec();
 }
+
+export async function getLatestRequirementRun(projectId){
+
+    const project = await getProjectByIdService(projectId);
+
+    return RequirementRun.findOne({ projectId: project._id })
+                         .sort({
+                            createdAt: -1,
+                            _id: -1
+                        }).select("_id result.openQuestions")
+                          .lean()
+                          .exec();
+}
